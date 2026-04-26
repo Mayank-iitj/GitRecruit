@@ -444,11 +444,11 @@ async function maybeGenerateAiNarrative(payload: {
   repoInsights: RepoInsight[];
   recommendations: string[];
 }): Promise<string | null> {
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.GROQ_API_KEY) {
     return null;
   }
 
-  const model = process.env.OPENAI_MODEL ?? 'gpt-4o-mini';
+  const model = process.env.GROQ_MODEL ?? 'llama-3.1-70b-versatile';
   const prompt = [
     'You are a senior tech recruiter at a top company.',
     'Evaluate this GitHub profile brutally honestly.',
@@ -464,10 +464,10 @@ async function maybeGenerateAiNarrative(payload: {
     `Top repositories: ${payload.repoInsights.slice(0, 3).map((repo) => `${repo.name} (${repo.tag})`).join(' | ')}`,
   ].join('\n');
 
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+  const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+      Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({

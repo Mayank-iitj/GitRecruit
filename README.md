@@ -11,7 +11,7 @@ GitRecruit AI is a production-ready Next.js application that simulates how a rec
 - Shareable ATS-style badge with image download.
 - Compare mode against benchmark profiles.
 - Demo mode using a real public GitHub profile.
-- Optional OpenAI narrative enrichment when `OPENAI_API_KEY` is configured.
+- Optional Groq narrative enrichment when `GROQ_API_KEY` is configured.
 
 ## Local setup
 
@@ -28,8 +28,8 @@ Use [.env.example](.env.example) as the source of truth.
 
 - `API_URL` defaults to `https://api.github.com`
 - `GITHUB_TOKEN` increases GitHub API limits and unlocks GraphQL-pinned repo access
-- `OPENAI_API_KEY` enables the optional recruiter narrative
-- `OPENAI_MODEL` defaults to `gpt-4o-mini`
+- `GROQ_API_KEY` enables the optional recruiter narrative
+- `GROQ_MODEL` defaults to `llama-3.1-70b-versatile`
 
 ## Validation
 
@@ -43,10 +43,10 @@ npm run build
 
 - Frontend and API: Vercel
 - Runtime: Node.js 18+
-- External services: GitHub REST API, optional GitHub GraphQL API, optional OpenAI API
+- External services: GitHub REST API, optional GitHub GraphQL API, optional Groq API
 
 ## Notes
 
 - Private GitHub profiles cannot be fully evaluated without authenticated access.
 - The app caches GitHub API results in memory for repeat requests.
-- Rate limits are handled with clear API errors, and `GITHUB_TOKEN` is the recommended production setting.# GitRecruit
+- Rate limits are handled with clear API errors, and `GITHUB_TOKEN` is the recommended production setting.

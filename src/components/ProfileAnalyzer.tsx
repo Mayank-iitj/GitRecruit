@@ -89,7 +89,7 @@ export default function ProfileAnalyzer({
             <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-400">
                 <span>Uses GitHub REST API</span>
                 <span className="h-1 w-1 rounded-full bg-slate-500" />
-                <span>Optional OpenAI narrative when configured</span>
+                <span>Optional Groq narrative when configured</span>
                 <span className="h-1 w-1 rounded-full bg-slate-500" />
                 <span>Cache enabled for repeated scans</span>
             </div>
