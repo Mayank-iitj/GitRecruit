@@ -26,19 +26,19 @@ export default function ProfileAnalyzer({
     comparison,
 }: ProfileAnalyzerProps) {
     return (
-        <section className="glass-panel p-6">
+        <section id="analyze" className="aurora-panel p-6">
             <div className="flex flex-col gap-4 border-b border-white/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
                 <div className="space-y-2">
-                    <p className="text-sm uppercase tracking-[0.35em] text-red-300/80">Recruiter simulation input</p>
-                    <h2 className="text-2xl font-semibold text-white">Play the trailer: analyze a public GitHub profile</h2>
+                    <p className="text-sm uppercase tracking-[0.35em] text-violet-200/85">Recruiter simulation input</p>
+                    <h2 className="neon-title text-2xl font-semibold text-white">Analyze any GitHub profile with AI recruiter precision</h2>
                     <p className="max-w-2xl text-sm text-slate-300">
-                        Paste a username or profile URL. GitRecruit AI fetches public GitHub data and returns a ruthless hiring assessment.
+                        Paste a username or profile URL. GitRecruit AI fetches public GitHub data and generates a direct hiring assessment.
                     </p>
                 </div>
                 <button
                     type="button"
                     onClick={onDemo}
-                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+                    className="rounded-full border border-violet-300/20 bg-violet-500/10 px-4 py-2 text-sm font-semibold text-violet-50 transition hover:bg-violet-500/20"
                 >
                     Play demo
                 </button>
@@ -52,7 +52,7 @@ export default function ProfileAnalyzer({
                         value={githubUrl}
                         onChange={(event) => onGithubUrlChange(event.target.value)}
                         placeholder="https://github.com/username"
-                        className="w-full rounded-2xl border border-white/10 bg-black/80 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-red-500/60"
+                        className="w-full rounded-2xl border border-violet-300/15 bg-[#080715]/90 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-violet-400/70"
                     />
                 </label>
 
@@ -61,7 +61,7 @@ export default function ProfileAnalyzer({
                     <select
                         value={compareMode}
                         onChange={(event) => onCompareModeChange(event.target.value as CompareMode)}
-                        className="w-full rounded-2xl border border-white/10 bg-black/80 px-4 py-3 text-white outline-none transition focus:border-red-500/60"
+                        className="w-full rounded-2xl border border-violet-300/15 bg-[#080715]/90 px-4 py-3 text-white outline-none transition focus:border-violet-400/70"
                     >
                         <option value="none">No benchmark</option>
                         <option value="top-1-percent-student">Top 1% student</option>
@@ -71,7 +71,7 @@ export default function ProfileAnalyzer({
 
                 <div className="space-y-2">
                     <span className="text-xs font-medium uppercase tracking-[0.2em] text-slate-400">Runtime</span>
-                    <div className="rounded-2xl border border-white/10 bg-black/80 px-4 py-3 text-sm text-slate-300">
+                    <div className="rounded-2xl border border-violet-300/15 bg-[#080715]/90 px-4 py-3 text-sm text-slate-300">
                         Under 10 seconds
                     </div>
                 </div>
@@ -80,7 +80,7 @@ export default function ProfileAnalyzer({
                     type="button"
                     onClick={onAnalyze}
                     disabled={loading}
-                    className="rounded-2xl bg-red-600 px-5 py-3 font-semibold text-white transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="rounded-2xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-5 py-3 font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                     {loading ? 'Analyzing...' : 'Analyze now'}
                 </button>
@@ -95,13 +95,13 @@ export default function ProfileAnalyzer({
             </div>
 
             {error ? (
-                <div className="mt-5 rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+                <div className="mt-5 rounded-2xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">
                     {error}
                 </div>
             ) : null}
 
             {comparison ? (
-                <div className="mt-5 rounded-2xl border border-white/10 bg-black/70 p-4 text-sm text-slate-300">
+                <div className="mt-5 rounded-2xl border border-violet-300/15 bg-violet-500/10 p-4 text-sm text-slate-300">
                     <p className="font-semibold text-white">Compare mode</p>
                     <p className="mt-1 text-slate-300">{comparison.summary}</p>
                 </div>

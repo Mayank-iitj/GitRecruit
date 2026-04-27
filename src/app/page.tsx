@@ -1,5 +1,5 @@
-import RecruiterSimulatorApp from '@/components/RecruiterSimulatorApp';
+import GitRecruitFrontend from '@/components/GitRecruitFrontend';
 
 export default function Page() {
-  return <RecruiterSimulatorApp />;
+  return <GitRecruitFrontend />;
 }
